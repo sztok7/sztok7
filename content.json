@@ -4,7 +4,7 @@
     "number": 1,
     "author": "sztok7",
     "base": "main",
-    "head": "sztok7:both-halves",
+    "head": "sztok7:dev",
     "file": "about/filip.md",
     "hunk": "who am I",
     "lines": [
@@ -52,7 +52,7 @@
     "status_title": "This branch has no conflicts with the base branch",
     "status_sub": "Merging can be performed automatically.",
     "button": "Merge pull request",
-    "mailto": "mailto:filip.stokovic@gmail.com?subject=Merging%20sztok7%3Aboth-halves",
+    "mailto": "mailto:filip.stokovic@gmail.com",
     "linkedin": "https://www.linkedin.com/in/filip-%C5%A1tokovi%C4%87-7bbaa5200/",
     "linkedin_before": "You can also ",
     "linkedin_text": "review this on LinkedIn",

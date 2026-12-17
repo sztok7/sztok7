@@ -93,7 +93,7 @@ class PageTest(unittest.TestCase):
             self.assertIn(p["name"], text)
         for key in ("status_title", "status_sub", "button", "linkedin_text"):
             self.assertIn(CONTENT["merge"][key], text)
-        for value in ("docs: about me", "#1", "Open", "sztok7:both-halves", "about/filip.md",
+        for value in ("docs: about me", "#1", "Open", "sztok7:dev", "about/filip.md",
                       "@@ -1,11 +1,11 @@ who am I", "commented", "Author"):
             self.assertIn(value, text)
 

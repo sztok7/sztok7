@@ -60,6 +60,10 @@ class ReadmeTest(unittest.TestCase):
             if "max-width" in media:
                 self.assertIsNone(theme_regex.search(media), media)
 
+    def test_merge_button_emails_without_a_preset_subject(self):
+        self.assertIn('<a href="mailto:filip.stokovic@gmail.com">', self.readme)
+        self.assertNotIn("subject=", self.readme)
+
     def test_profile_links_stay_links(self):
         # The avatar and the name link to the profile; empty space links nowhere. Both must hold.
         hrefs = re.findall(r'<a href="([^"]+)">', self.readme)
