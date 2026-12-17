@@ -90,6 +90,12 @@ class PageTest(unittest.TestCase):
         self.assertIn("cognitive <b>leverage</b>", self.html)
         self.assertIn("manager <b>&amp;&amp;</b> engineer", self.html)
 
+    def test_no_css_that_breaks_webkit_scaling(self):
+        # WebKit doesn't scale or offset foreignObject content that gets its own layer, so a
+        # Safari visitor on any screen narrower than 846px saw an unscaled, clipped page.
+        self.assertNotIn("overflow:hidden", self.html)
+        self.assertNotIn("position:", self.html)
+
     def test_no_external_resources(self):
         # GitHub serves the SVGs as images: anything external would be blocked.
         self.assertNotIn('src="http', self.html)

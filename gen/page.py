@@ -155,7 +155,7 @@ def _wrap_px(words: list[str], first_prefix_w: float, max_w: float) -> list[str]
 
 def _css(c: dict) -> str:
     return f"""
-.p{{position:relative;font:14px/21px {UI};color:{c['fg']};background:{c['bg']};overflow:hidden}}
+.p{{font:14px/21px {UI};color:{c['fg']};background:{c['bg']}}}
 .p *{{box-sizing:border-box}}
 .title{{height:{TITLE_H}px;line-height:{TITLE_H}px;font-size:26px;font-weight:400;margin:0 0 {TITLE_GAP}px;white-space:nowrap}}
 .num1{{color:{c['muted']}}}
@@ -164,13 +164,14 @@ def _css(c: dict) -> str:
 .pill{{display:inline-flex;align-items:center;gap:4px;height:{META_H}px;background:{c['green']};color:#ffffff;border-radius:14px;padding:0 12px;font-size:13px;font-weight:600}}
 .pill svg{{fill:#ffffff}}
 .branch{{font:12px/18px {MONO};background:{c['branch_bg']};color:{c['link']};border-radius:6px;padding:1px 6px}}
-.file{{margin-top:{FILE_GAP}px;border:1px solid {c['border']};border-radius:6px;overflow:hidden;background:{c['bg']}}}
-.fhead{{height:{FHEAD_H}px;background:{c['header_bg']};border-bottom:1px solid {c['border']};padding:0 12px;font:12px/20px {MONO};display:flex;gap:10px;align-items:center;white-space:nowrap}}
+.file{{margin-top:{FILE_GAP}px;border:1px solid {c['border']};border-radius:6px;background:{c['bg']}}}
+.fhead{{height:{FHEAD_H}px;border-radius:5px 5px 0 0;background:{c['header_bg']};border-bottom:1px solid {c['border']};padding:0 12px;font:12px/20px {MONO};display:flex;gap:10px;align-items:center;white-space:nowrap}}
 .fhead .a{{color:{c['add_text']}}} .fhead .d{{color:{c['del_text']}}} .fhead .caret{{color:{c['muted']}}}
 .blocks{{display:inline-flex;gap:1px}} .blocks i{{width:8px;height:8px;display:inline-block;border-radius:1px}}
 .blocks .g{{background:{c['add_text']}}} .blocks .r{{background:{c['del_text']}}} .blocks .x{{background:{c['border']}}}
 .split{{display:grid;grid-template-columns:{NUM_W}px {HALF}px {NUM_W}px {HALF}px;font:12px/{ROW_H}px {MONO}}}
-.split>div{{height:{ROW_H}px;white-space:pre;overflow:hidden}}
+.split>div{{height:{ROW_H}px;white-space:pre}}
+.bl{{border-bottom-left-radius:5px}} .br{{border-bottom-right-radius:5px}}
 .hunk{{grid-column:1 / -1;background:{c['hunk']};color:{c['muted']};padding-left:{NUM_W + CELL_PAD_L}px}}
 .n{{text-align:right;padding:0 8px;color:{c['fg']}}}
 .t{{padding:0 {CELL_PAD_R}px 0 {CELL_PAD_L}px}}
@@ -181,8 +182,8 @@ def _css(c: dict) -> str:
 .ta b{{background:{c['add_word']};font-weight:400;border-radius:2px}}
 .cmt,.mrg{{display:flex;gap:{AV_GAP}px;margin-top:{SECTION_GAP}px}}
 .av{{width:{AV}px;height:{AV}px;border-radius:50%;flex:none;border:1px solid {c['border']}}}
-.cbox{{border:1px solid {c['border']};border-radius:6px;flex:1;overflow:hidden}}
-.chead{{height:{CHEAD_H}px;background:{c['header_bg']};border-bottom:1px solid {c['border']};padding:0 14px;display:flex;gap:6px;align-items:center;white-space:nowrap}}
+.cbox{{border:1px solid {c['border']};border-radius:6px;flex:1}}
+.chead{{height:{CHEAD_H}px;border-radius:5px 5px 0 0;background:{c['header_bg']};border-bottom:1px solid {c['border']};padding:0 14px;display:flex;gap:6px;align-items:center;white-space:nowrap}}
 .chead .m{{color:{c['muted']}}}
 .tag{{margin-left:auto;border:1px solid {c['border']};border-radius:2em;padding:0 7px;font-size:12px;line-height:18px;color:{c['muted']}}}
 .cbody{{padding:{BODY_PAD}px 14px}}
@@ -191,10 +192,10 @@ def _css(c: dict) -> str:
 .lk{{color:{c['link']}}}
 .mico{{width:{AV}px;height:{AV}px;border-radius:6px;background:{c['green']};display:flex;align-items:center;justify-content:center;flex:none}}
 .mico svg,.okc svg{{fill:#ffffff}}
-.mbox{{border:1px solid {c['green']};border-radius:6px;flex:1;overflow:hidden}}
+.mbox{{border:1px solid {c['green']};border-radius:6px;flex:1}}
 .mrow{{display:flex;gap:12px;align-items:center;padding:0 16px;white-space:nowrap}}
 .r1{{height:{MROW1_H}px;border-bottom:1px solid {c['border']}}} .r1 .m{{color:{c['muted']}}}
-.r2{{height:{MROW2_H}px;background:{c['header_bg']}}} .r2 .m{{color:{c['muted']}}}
+.r2{{height:{MROW2_H}px;border-radius:0 0 5px 5px;background:{c['header_bg']}}} .r2 .m{{color:{c['muted']}}}
 .okc{{width:32px;height:32px;border-radius:50%;background:{c['green']};display:flex;align-items:center;justify-content:center;flex:none}}
 .mbtn{{background:{c['green']};color:#ffffff;border-radius:6px;padding:5px {BTN_PAD_X}px;font-weight:600;border:1px solid rgba(240,246,252,0.1)}}
 """
@@ -233,6 +234,8 @@ def _diff_rows(pr: dict) -> tuple[str, int]:
                 f'<div class="n na">{num}</div><div class="t ta"><span class="sg">{sign_a}</span>{sides[1][r]}</div>'
             )
         rows_total += rows
+    # The file box can't clip its children (that breaks WebKit), so round the bottom corner cells.
+    out[-1] = out[-1].replace('class="n nd"', 'class="n nd bl"', 1).replace('class="t ta"', 'class="t ta br"', 1)
     return "".join(out), rows_total
 
 
