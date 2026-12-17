@@ -24,24 +24,38 @@ class ReadmeTest(unittest.TestCase):
         self.assertNotIn("> <", body)
         self.assertEqual(body.count("<br>"), len(self.rows) - 1)
 
-    def test_every_tile_is_a_linked_themed_picture_with_a_phone_fallback(self):
+    def test_every_tile_is_a_linked_themed_picture_with_a_small_screen_fallback(self):
         tiles = re.findall(
             r'<a href="([^"]+)"><picture>'
-            r'<source media="\(max-width: 1011px\) and \(prefers-color-scheme: dark\)" srcset="([^"]+)">'
-            r'<source media="\(max-width: 1011px\)" srcset="([^"]+)">'
+            r'<source media="\(max-width: 1279px\) and \(prefers-color-scheme:dark\)" srcset="([^"]+)">'
+            r'<source media="\(max-width: 1279px\)" srcset="([^"]+)">'
             r'<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)">'
-            r'<img src="([^"]+)" align="top" width="([^"]+)%" alt="([^"]+)"></picture></a>',
+            r'<img src="([^"]+)" align="top" width="([^"]+)%" alt="([^"]*)"></picture></a>',
             self.readme)
         flat = [t for row in self.rows for t in row]
         self.assertEqual(len(tiles), len(flat))
-        for i, ((href, phone_dark, phone_light, dark, light, _, _), tile) in enumerate(zip(tiles, flat)):
+        for i, ((href, small_dark, small_light, dark, light, _, _), tile) in enumerate(zip(tiles, flat)):
             self.assertEqual(href.replace("&amp;", "&"), tile.href)
             self.assertTrue(dark.endswith("-dark.svg") and light.endswith("-light.svg"))
             self.assertEqual(dark.replace("-dark.svg", ""), light.replace("-light.svg", ""))
-            if i == 0:  # phones: the first tile shows the whole page
-                self.assertEqual((phone_dark, phone_light), ("assets/tiles/full-dark.svg", "assets/tiles/full-light.svg"))
-            else:  # ...and every other tile collapses to a 1px-high blank
-                self.assertEqual((phone_dark, phone_light), ("assets/tiles/blank.svg", "assets/tiles/blank.svg"))
+            # Under 1280px GitHub's column is narrower than the page, tile rows would shrink below
+            # the 24px text line and gap: the first tile shows the whole page, the rest go blank.
+            if i == 0:
+                self.assertEqual((small_dark, small_light), ("assets/tiles/full-dark.svg", "assets/tiles/full-light.svg"))
+            else:
+                self.assertEqual((small_dark, small_light), ("assets/tiles/blank.svg", "assets/tiles/blank.svg"))
+
+    def test_small_screen_queries_are_invisible_to_githubs_theme_script(self):
+        # GitHub's <themed-picture> runs e.match("(prefers-color-scheme: dark)") on every source and
+        # forces matches to "always"/"never" when the GitHub theme is set explicitly. That put the
+        # small-screen image on the desktop profile. Only the plain desktop query may match it;
+        # the small-screen ones use the equivalent no-space spelling, which it doesn't match.
+        theme_regex = re.compile("(prefers-color-scheme: dark)")
+        for media in re.findall(r'media="([^"]+)"', self.readme):
+            self.assertIn(media, {"(prefers-color-scheme: dark)", "(max-width: 1279px)",
+                                  "(max-width: 1279px) and (prefers-color-scheme:dark)"})
+            if "max-width" in media:
+                self.assertIsNone(theme_regex.search(media), media)
 
     def test_tile_percentages_resolve_to_whole_pixels(self):
         # Browsers resolve % widths by flooring to sub-pixel units; a width even 1/64px short
@@ -69,7 +83,7 @@ class ReadmeTest(unittest.TestCase):
             self.assertNotIn(bad, self.readme)
 
     def test_alt_text_carries_the_content(self):
-        alts = " ".join(re.findall(r'alt="([^"]+)"', self.readme))
+        alts = " ".join(re.findall(r'alt="([^"]*)"', self.readme))
         for line in CONTENT["pr"]["lines"]:
             self.assertIn(line["new"].replace("&", "&amp;").replace("'", "&#x27;"), alts)
         self.assertIn("1st place, Social Technologies track, ETHBerlin04", alts)

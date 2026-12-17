@@ -7,7 +7,8 @@ import shutil
 import sys
 from pathlib import Path
 
-from gen.page import WIDTH, Tile, render_page
+from gen.page import WIDTH, render_page
+from gen.tile import Tile
 from gen.readme import BLANK, FULL, render_readme, tile_name
 from gen.tiles import tile_svg
 
@@ -32,8 +33,8 @@ def build(content_path: Path, out_dir: Path) -> list[Path]:
                                            f'viewBox="0 0 {WIDTH} 1"></svg>\n'))
     for theme in ("dark", "light"):
         html, height, rows = render_page(content, theme)
-        full = Tile(0, 0, WIDTH, height, "", "docs: about me")
-        written.append(_write(out_dir / f"{FULL}-{theme}.svg", tile_svg(html, WIDTH, height, full)))
+        whole = Tile(0, 0, WIDTH, height, "", "docs: about me")  # small screens: the whole page in one image
+        written.append(_write(out_dir / f"{FULL}-{theme}.svg", tile_svg(html, WIDTH, height, whole)))
         for r, row in enumerate(rows):
             for c, tile in enumerate(row):
                 written.append(_write(out_dir / f"{tile_name(r, c)}-{theme}.svg", tile_svg(html, WIDTH, height, tile)))

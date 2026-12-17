@@ -3,7 +3,8 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from gen.page import MIN_ROW_H, STRUT, WIDTH, render_page, text_width, wrap
+from gen.layout import DEAD, PAD_X, STRUT
+from gen.page import WIDTH, html_digest, link_targets, render_html, render_page, text_width, wrap
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
@@ -41,13 +42,35 @@ class PageTest(unittest.TestCase):
             y += row[0].h
         self.assertEqual(y, self.height)
 
-    def test_tiles_stay_taller_than_a_text_line_on_small_laptops(self):
-        # A tile row shorter than the paragraph's 24px line box leaves a gap under it. Between
-        # 1012px and 1279px viewports GitHub's column shrinks to 576px (scale 0.68), so rows
-        # need 24 / 0.68 = 36px. Narrower screens get the single-image fallback.
-        self.assertGreaterEqual(MIN_ROW_H * 576 / WIDTH, STRUT)
-        for row in self.rows:
-            self.assertGreaterEqual(row[0].h, MIN_ROW_H)
+    def test_rows_are_at_least_one_text_line_tall(self):
+        # GitHub puts each tile row on a 24px paragraph line; a shorter row leaves a gap under it.
+        self.assertTrue(all(row[0].h >= STRUT for row in self.rows))
+
+    def test_link_tiles_hug_their_measured_text(self):
+        boxes = json.loads((ROOT / "gen" / "links.json").read_text())["links"]
+        flat = [t for row in self.rows for t in row]
+        for key, (href, _) in link_targets(CONTENT).items():
+            x0, y0, x1, y1 = boxes[key]
+            tile = next(t for t in flat if t.href == href and t.x <= x0 and t.x + t.w >= x1
+                        and t.y <= y0 + 1 and t.y + t.h > y0)
+            self.assertGreaterEqual(tile.y + tile.h, y1 - 1)
+            self.assertLessEqual(tile.w - (x1 - x0), 2 * PAD_X + 2, key)
+            # A link tile may reach into blank space (rows must be 24px), but never over other text.
+            others = [b for k, b in boxes.items() if k != key and link_targets(CONTENT)[k][0] != href]
+            others += json.loads((ROOT / "gen" / "links.json").read_text())["lines"]
+            for ox0, oy0, ox1, oy1 in others:
+                ix = min(tile.x + tile.w, ox1) - max(tile.x, ox0)
+                iy = min(tile.y + tile.h, oy1) - max(tile.y, oy0)
+                self.assertFalse(ix > 3 and iy > 3, f"{key} tile covers other text at {ox0},{oy0}")
+
+    def test_everything_else_is_dead_space(self):
+        hrefs = {href for href, _ in link_targets(CONTENT).values()}
+        for t in (t for row in self.rows for t in row):
+            self.assertIn(t.href, hrefs | {DEAD})
+
+    def test_link_boxes_were_measured_on_this_page(self):
+        data = json.loads((ROOT / "gen" / "links.json").read_text())
+        self.assertEqual(data["digest"], html_digest(CONTENT), "run python3 tools/measure_links.py")
 
     def test_every_link_has_a_tile(self):
         hrefs = {tile.href for row in self.rows for tile in row}
@@ -58,18 +81,6 @@ class PageTest(unittest.TestCase):
             self.assertIn(project["url"], hrefs)
             for link in project["links"]:
                 self.assertIn(link["url"], hrefs)
-
-    def test_link_tiles_sit_over_their_link_text(self):
-        # "submission" starts after the 🏆 placing text and " · ".
-        p = CONTENT["comment"]["projects"][0]
-        sub = next(t for row in self.rows for t in row if t.href == p["links"][0]["url"])
-        self.assertLess(sub.w, 140)
-        self.assertGreater(sub.x, 300)
-
-    def test_each_project_is_one_tile_row_repo_first_then_proof_links(self):
-        for p in CONTENT["comment"]["projects"]:
-            row = next(r for r in self.rows if r[0].href == p["url"])
-            self.assertEqual([t.href for t in row], [p["url"]] + [l["url"] for l in p["links"]])
 
     def test_copy_present(self):
         text = page_text(self.html)

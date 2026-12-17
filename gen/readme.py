@@ -9,9 +9,15 @@ from html import escape
 from gen.page import WIDTH, render_page
 
 
-# Below 1012px GitHub's README column is too narrow for tile rows to stay above the text line
-# height, so phones get the whole page as one image in the first tile and a blank everywhere else.
-PHONE = "max-width: 1011px"
+# Below 1280px viewports GitHub's README column is narrower than the page, the tiles shrink and
+# rows drop under the 24px text line (gaps). Those screens get the whole page as one image in the
+# first tile and a blank everywhere else.
+# GitHub's <themed-picture> runs e.match("(prefers-color-scheme: dark)") on every source and forces
+# matches on/off when the GitHub theme is set explicitly; that once put this small-screen image on
+# the desktop profile. So the small-screen queries use the equivalent no-space spelling, which the
+# script doesn't match. (Letting the SVG follow the device instead gets the colours wrong in Safari.)
+SMALL = "(max-width: 1279px)"
+SMALL_DARK = "(max-width: 1279px) and (prefers-color-scheme:dark)"
 FULL = "assets/tiles/full"
 BLANK = "assets/tiles/blank.svg"
 
@@ -39,12 +45,11 @@ def render_readme(content: dict) -> str:
         cells = []
         for c, tile in enumerate(row):
             name = tile_name(r, c)
-            phone_dark, phone_light = (
-                (f"{FULL}-dark.svg", f"{FULL}-light.svg") if (r, c) == (0, 0) else (BLANK, BLANK))
+            small_dark, small_light = (f"{FULL}-dark.svg", f"{FULL}-light.svg") if (r, c) == (0, 0) else (BLANK, BLANK)
             cells.append(
                 f'<a href="{escape(tile.href, quote=True)}"><picture>'
-                f'<source media="({PHONE}) and (prefers-color-scheme: dark)" srcset="{phone_dark}">'
-                f'<source media="({PHONE})" srcset="{phone_light}">'
+                f'<source media="{SMALL_DARK}" srcset="{small_dark}">'
+                f'<source media="{SMALL}" srcset="{small_light}">'
                 f'<source media="(prefers-color-scheme: dark)" srcset="{name}-dark.svg">'
                 f'<img src="{name}-light.svg" align="top" width="{_pct(tile.w)}%" alt="{escape(tile.alt, quote=True)}">'
                 "</picture></a>"

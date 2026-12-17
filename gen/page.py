@@ -5,21 +5,20 @@ known without a browser. gen/tiles.py wraps it in SVG <foreignObject>; each tile
 of the same page and links to one URL.
 """
 import base64
+import hashlib
 import json
-from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+from gen.layout import DEAD, STRUT, Rect, layout_tiles
+from gen.tile import Tile
 from gen.worddiff import diff_words
 
 HERE = Path(__file__).resolve().parent
 METRICS = json.loads((HERE / "metrics.json").read_text(encoding="utf-8"))
+LINKS_FILE = HERE / "links.json"
 
 WIDTH = 846  # GitHub profile README content width (measured at 1280/1440/1920px); tiles show 1:1
-STRUT = 24  # line box height of a GitHub README paragraph (16px * 1.5)
-# Tile rows shorter than STRUT after scaling leave a gap. GitHub's column is 846px from 1280px
-# viewports up and shrinks to 576px at 1012px (scale 0.68): 24 / 0.68 -> 36px rows.
-MIN_ROW_H = 36
 MONO_W = 7.224  # monospace advance at 12px (0.602em)
 
 UI = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
@@ -85,14 +84,6 @@ CHECK_ICON = (
 )
 
 
-@dataclass(frozen=True)
-class Tile:
-    x: int
-    y: int
-    w: int
-    h: int
-    href: str
-    alt: str
 
 
 def text_width(s: str, font: str = "14") -> float:
@@ -243,37 +234,15 @@ def _avatar_data_uri() -> str:
     return "data:image/jpeg;base64," + base64.b64encode((HERE / "avatar.jpg").read_bytes()).decode()
 
 
-def _ensure_strut(rows: list[list[Tile]]) -> list[list[Tile]]:
-    """Make every tile row at least MIN_ROW_H tall by taking height from the nearest row that can spare it.
+def render_html(content: dict, theme: str) -> tuple[str, int]:
+    """The whole page as one fixed-size XHTML block, and its height.
 
-    Rows in between just move; the picture is the same page either way, only the clickable
-    areas shift by a few pixels.
+    Links are marked data-link="<id>" so tools/measure_links.py can record where they render (it
+    measures non-link comment text through its text nodes, so the markup stays as approved).
     """
-    hs = [r[0].h for r in rows]
-    for i in range(len(hs)):
-        need = MIN_ROW_H - hs[i]
-        if need <= 0:
-            continue
-        donors = sorted((j for j in range(len(hs)) if j != i and hs[j] - need >= MIN_ROW_H),
-                        key=lambda j: abs(j - i))
-        if not donors:
-            raise ValueError(f"tile row {i} is {hs[i]}px and no row can spare {need}px")
-        hs[donors[0]] -= need
-        hs[i] += need
-    out, y = [], 0
-    for row, h in zip(rows, hs):
-        out.append([Tile(t.x, y, t.w, h, t.href, t.alt) for t in row])
-        y += h
-    return out
-
-
-def render_page(content: dict, theme: str) -> tuple[str, int, list[list[Tile]]]:
-    """Return (xhtml, height, tile_rows) for one theme."""
-    c = COLOURS[theme]
     pr, comment, merge = content["pr"], content["comment"], content["merge"]
     n = len(pr["lines"])
 
-    # --- PR header + diff
     diff_html, diff_rows = _diff_rows(pr)
     file_top = TITLE_H + TITLE_GAP + META_H + FILE_GAP
     file_h = 2 + FHEAD_H + ROW_H + diff_rows * ROW_H
@@ -283,93 +252,88 @@ def render_page(content: dict, theme: str) -> tuple[str, int, list[list[Tile]]]:
         f'<div class="meta"><span class="pill">{_icon(PR_ICON)}Open</span>'
         f'<span><b>{escape(pr["author"])}</b> wants to merge into <span class="branch">{escape(pr["base"])}</span>'
         f' from <span class="branch">{escape(pr["head"])}</span></span></div>'
-        f'<div class="file"><div class="fhead"><span class="caret">▾</span><span>{escape(pr["file"])}</span>'
-        f'<span class="a">+{n}</span><span class="d">−{n}</span>'
+        f'<div class="file"><div class="fhead"><span class="caret">\u25be</span><span>{escape(pr["file"])}</span>'
+        f'<span class="a">+{n}</span><span class="d">\u2212{n}</span>'
         f'<span class="blocks"><i class="g"></i><i class="g"></i><i class="r"></i><i class="r"></i><i class="x"></i></span></div>'
         f'<div class="split"><div class="hunk">@@ -1,{n} +1,{n} @@ {escape(pr["hunk"])}</div>{diff_html}</div></div>'
     )
 
-    # --- Comment
     cmt_top = pr_bottom + SECTION_GAP
-    body_top = cmt_top + 1 + CHEAD_H
-    items, bands = [], []  # bands: (height, [(x_end, href, alt), ...]) top to bottom inside the comment body
-    y_cursor = body_top + BODY_PAD + LI_GAP
-    for idx, p in enumerate(comment["projects"]):
+    items, body_lines = [], 0
+    for i, p in enumerate(comment["projects"]):
         name_w = text_width(p["name"], "14b") + text_width(": ")
         lines = _wrap_px(p["blurb"].split(), name_w, LI_W)
-        first = f'<span class="lk"><b>{escape(p["name"])}</b></span>: {escape(lines[0])}'
+        first = f'<span class="lk" data-link="p{i}-name"><b>{escape(p["name"])}</b></span>: {escape(lines[0])}'
         line_divs = [first] + [escape(l) for l in lines[1:]]
-        seps = " · "
         placing = f'{p["medal"]} {escape(p["placing"])}' + "".join(
-            f'{seps}<span class="lk">{escape(link["label"])}</span>' for link in p["links"])
+            f' · <span class="lk" data-link="p{i}-l{j}">{escape(link["label"])}</span>'
+            for j, link in enumerate(p["links"]))
         items.append("<li>" + "".join(f'<div class="l">{d}</div>' for d in line_divs + [placing]) + "</li>")
-
-        # One tile row per project, cut into columns at the middle of each " · " on the placing
-        # line: the first column (name, placing text) links to the project, the rest to its proof.
-        x = LI_X + text_width(f'{p["medal"]} {p["placing"]}')
-        segments, label = [], f'{p["name"]}: {p["blurb"]} {p["placing"]}'
-        start_href = p["url"]
-        for link in p["links"]:
-            dot_mid = round(x + text_width(" ") + text_width("·") / 2)
-            segments.append((dot_mid, start_href, label))
-            start_href, label = link["url"], f'{p["name"]}: {link["label"]}'
-            x += text_width(seps) + text_width(link["label"])
-        segments.append((WIDTH, start_href, label))
-        last = idx == len(comment["projects"]) - 1
-        tail = LI_GAP + (BODY_PAD + 1 + SECTION_GAP // 2 if last else 0)
-        bands.append((len(lines) * LINE_H + LINE_H + tail, segments))
-        y_cursor += len(lines) * LINE_H + LINE_H + LI_GAP
-    cmt_h = 1 + CHEAD_H + BODY_PAD + LI_GAP + sum(h for h, _ in bands) - (BODY_PAD + 1 + SECTION_GAP // 2) + BODY_PAD + 1
+        body_lines += len(line_divs) + 1
+    n_items = len(comment["projects"])
+    cmt_h = 1 + CHEAD_H + BODY_PAD + LI_GAP + body_lines * LINE_H + (n_items - 1) * LI_GAP + LI_GAP + BODY_PAD + 1
     cmt_html = (
-        f'<div class="cmt"><img class="av" src="{_avatar_data_uri()}" alt=""/>'
-        f'<div class="cbox"><div class="chead"><b>{escape(comment["author"])}</b><span class="m">commented</span>'
-        f'<span class="tag">Author</span></div><div class="cbody"><ul>{"".join(items)}</ul></div></div></div>'
+        f'<div class="cmt"><img class="av" data-link="avatar" src="{_avatar_data_uri()}" alt=""/>'
+        f'<div class="cbox"><div class="chead"><b data-link="author">{escape(comment["author"])}</b>'
+        f'<span class="m">commented</span><span class="tag">Author</span></div>'
+        f'<div class="cbody"><ul>{"".join(items)}</ul></div></div></div>'
     )
 
-    # --- Merge box
     merge_top = cmt_top + cmt_h + SECTION_GAP
-    btn_w = text_width(merge["button"], "14b") + 2 * BTN_PAD_X + 2
-    btn_right = BOX_X + 1 + 16 + btn_w
     mrg_html = (
         f'<div class="mrg"><div class="mico">{_icon(MERGE_ICON)}</div><div class="mbox">'
         f'<div class="mrow r1"><span class="okc">{_icon(CHECK_ICON)}</span><div>'
         f'<div><b>{escape(merge["status_title"])}</b></div><div class="m">'
         f'{escape(merge["status_sub"])}</div></div></div>'
-        f'<div class="mrow r2"><span class="mbtn">{escape(merge["button"])}</span>'
-        f'<span class="m">{escape(merge["linkedin_before"])}<span class="lk">{escape(merge["linkedin_text"])}</span>'
+        f'<div class="mrow r2"><span class="mbtn" data-link="merge">{escape(merge["button"])}</span>'
+        f'<span class="m">{escape(merge["linkedin_before"])}'
+        f'<span class="lk" data-link="linkedin">{escape(merge["linkedin_text"])}</span>'
         f'{escape(merge["linkedin_after"])}</span></div></div></div>'
     )
     height = merge_top + 2 + MROW1_H + MROW2_H
-
-    # --- Tiles
-    rows: list[list[Tile]] = []
-
-    def add_row(y: int, h: int, segments: list[tuple[int, str, str]]):
-        x, row = 0, []
-        for x_end, href, alt in segments:
-            row.append(Tile(x, y, int(x_end) - x, h, href, alt))
-            x = int(x_end)
-        rows.append(row)
-
-    half_gap = SECTION_GAP // 2
-    pr_tile_h = cmt_top - half_gap
-    add_row(0, pr_tile_h, [(WIDTH, "https://github.com/sztok7/sztok7",
-                             f"{pr['title']}: {pr['hunk']}. " + "; ".join(l["new"] for l in pr["lines"]))])
-    head_h = body_top + BODY_PAD + LI_GAP - pr_tile_h
-    add_row(pr_tile_h, head_h, [(WIDTH, f"https://github.com/{comment['author']}", f"{comment['author']} commented")])
-    y = pr_tile_h + head_h
-    for h, segments in bands:
-        add_row(y, h, segments)
-        y += h
-    add_row(y, merge_top + 1 + MROW1_H - y, [(WIDTH, merge["mailto"], f"{merge['status_title']}. {merge['button']}")])
-    y = merge_top + 1 + MROW1_H
-    linkedin_line = merge["linkedin_before"] + merge["linkedin_text"] + merge["linkedin_after"]
-    add_row(y, height - y, [(round(btn_right + AV_GAP / 2), merge["mailto"], merge["button"]),
-                            (WIDTH, merge["linkedin"], linkedin_line)])
-    rows = _ensure_strut(rows)
-
     html = (
         f'<div xmlns="http://www.w3.org/1999/xhtml" class="p" style="width:{WIDTH}px;height:{height}px">'
-        f"<style>{_css(c)}</style>{pr_html}{cmt_html}{mrg_html}</div>"
+        f"<style>{_css(COLOURS[theme])}</style>{pr_html}{cmt_html}{mrg_html}</div>"
     )
+    return html, height
+
+
+def link_targets(content: dict) -> dict[str, tuple[str, str]]:
+    """data-link id -> (href, alt)."""
+    comment, merge = content["comment"], content["merge"]
+    profile = f"https://github.com/{comment['author']}"
+    out = {"avatar": (profile, comment["author"]), "author": (profile, comment["author"])}
+    for i, p in enumerate(comment["projects"]):
+        out[f"p{i}-name"] = (p["url"], f'{p["name"]}: {p["blurb"]}')
+        for j, link in enumerate(p["links"]):
+            out[f"p{i}-l{j}"] = (link["url"], f'{p["name"]}, {p["placing"]}: {link["label"]}')
+    out["merge"] = (merge["mailto"], f'{merge["button"]} (email)')
+    out["linkedin"] = (merge["linkedin"], merge["linkedin_text"])
+    return out
+
+
+def html_digest(content: dict) -> str:
+    """Identifies the page layout the link boxes in gen/links.json were measured on."""
+    return hashlib.sha256(render_html(content, "light")[0].encode()).hexdigest()
+
+
+def load_link_boxes(content: dict) -> dict:
+    data = json.loads(LINKS_FILE.read_text(encoding="utf-8")) if LINKS_FILE.exists() else {}
+    if data.get("digest") != html_digest(content):
+        raise RuntimeError("gen/links.json is out of date with the page: run python3 tools/measure_links.py")
+    return data
+
+
+def render_page(content: dict, theme: str) -> tuple[str, int, list[list[Tile]]]:
+    """Return (xhtml, height, tile_rows) for one theme."""
+    html, height = render_html(content, theme)
+    boxes = load_link_boxes(content)
+    targets = link_targets(content)
+    links = [Rect(*boxes["links"][k], *targets[k]) for k in targets]
+    lines = [Rect(*b, "", "") for b in boxes["lines"]]
+    rows = layout_tiles(WIDTH, height, links, lines)
+    pr = content["pr"]
+    first = rows[0][0]
+    rows[0][0] = Tile(first.x, first.y, first.w, first.h, first.href,
+                      f"{pr['title']}: {pr['hunk']}. " + "; ".join(l["new"] for l in pr["lines"]))
     return html, height, rows
