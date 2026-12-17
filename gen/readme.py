@@ -6,6 +6,7 @@ is in the paragraph, so tiles touch with no gaps. Each row's widths add up to at
 import math
 from html import escape
 
+from gen.layout import DEAD
 from gen.page import WIDTH, render_page
 
 
@@ -46,13 +47,17 @@ def render_readme(content: dict) -> str:
         for c, tile in enumerate(row):
             name = tile_name(r, c)
             small_dark, small_light = (f"{FULL}-dark.svg", f"{FULL}-light.svg") if (r, c) == (0, 0) else (BLANK, BLANK)
-            cells.append(
-                f'<a href="{escape(tile.href, quote=True)}"><picture>'
+            # Empty space gets no link: GitHub leaves a <picture> without one alone, so clicking
+            # it does nothing (a bare <img> would get wrapped in a link to the image file).
+            linked = tile.href != DEAD
+            picture = (
+                "<picture>"
                 f'<source media="{SMALL_DARK}" srcset="{small_dark}">'
                 f'<source media="{SMALL}" srcset="{small_light}">'
                 f'<source media="(prefers-color-scheme: dark)" srcset="{name}-dark.svg">'
                 f'<img src="{name}-light.svg" align="top" width="{_pct(tile.w)}%" alt="{escape(tile.alt, quote=True)}">'
-                "</picture></a>"
+                "</picture>"
             )
+            cells.append(f'<a href="{escape(tile.href, quote=True)}">{picture}</a>' if linked else picture)
         out.append("".join(cells))
     return "<p>" + "<br>".join(out) + "</p>\n"

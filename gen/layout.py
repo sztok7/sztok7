@@ -3,8 +3,7 @@
 Rules (GitHub lays tiles out inline, one paragraph line per row):
 - every row is at least STRUT px tall, or the 24px line box leaves a gap under it;
 - a link's tile is its text box plus PAD_X on each side, and as tall as its row;
-- everything that isn't a link is DEAD space, linked to the profile (an unlinked image would
-  open the raw image file instead).
+- everything that isn't a link is DEAD space and gets no link at all.
 """
 from dataclasses import dataclass, replace
 
@@ -12,7 +11,7 @@ from gen.tile import Tile
 
 STRUT = 24
 PAD_X = 2
-DEAD = "https://github.com/sztok7"
+DEAD = ""  # empty space: the README leaves these tiles unlinked
 
 
 @dataclass(frozen=True)

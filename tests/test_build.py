@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from gen.build import build
+from gen.layout import DEAD
 from gen.page import render_page
 from gen.readme import render_readme
 
@@ -26,16 +27,18 @@ class ReadmeTest(unittest.TestCase):
 
     def test_every_tile_is_a_linked_themed_picture_with_a_small_screen_fallback(self):
         tiles = re.findall(
-            r'<a href="([^"]+)"><picture>'
+            r'(?:<a href="([^"]+)">)?<picture>'
             r'<source media="\(max-width: 1279px\) and \(prefers-color-scheme:dark\)" srcset="([^"]+)">'
             r'<source media="\(max-width: 1279px\)" srcset="([^"]+)">'
             r'<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)">'
-            r'<img src="([^"]+)" align="top" width="([^"]+)%" alt="([^"]*)"></picture></a>',
+            r'<img src="([^"]+)" align="top" width="([^"]+)%" alt="([^"]*)"></picture>(?:</a>)?',
             self.readme)
         flat = [t for row in self.rows for t in row]
         self.assertEqual(len(tiles), len(flat))
         for i, ((href, small_dark, small_light, dark, light, _, _), tile) in enumerate(zip(tiles, flat)):
-            self.assertEqual(href.replace("&amp;", "&"), tile.href)
+            # Empty space isn't a link at all: GitHub leaves a <picture> without a link alone
+            # (a bare <img> would get wrapped in a link to the image file).
+            self.assertEqual(href.replace("&amp;", "&"), "" if tile.href == DEAD else tile.href)
             self.assertTrue(dark.endswith("-dark.svg") and light.endswith("-light.svg"))
             self.assertEqual(dark.replace("-dark.svg", ""), light.replace("-light.svg", ""))
             # Under 1280px GitHub's column is narrower than the page, tile rows would shrink below
@@ -56,6 +59,12 @@ class ReadmeTest(unittest.TestCase):
                                   "(max-width: 1279px) and (prefers-color-scheme:dark)"})
             if "max-width" in media:
                 self.assertIsNone(theme_regex.search(media), media)
+
+    def test_profile_links_stay_links(self):
+        # The avatar and the name link to the profile; empty space links nowhere. Both must hold.
+        hrefs = re.findall(r'<a href="([^"]+)">', self.readme)
+        self.assertEqual(hrefs.count("https://github.com/sztok7"), 2)
+        self.assertEqual(len(hrefs), 9)
 
     def test_tile_percentages_resolve_to_whole_pixels(self):
         # Browsers resolve % widths by flooring to sub-pixel units; a width even 1/64px short
