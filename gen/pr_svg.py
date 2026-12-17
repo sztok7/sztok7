@@ -4,14 +4,14 @@ from html import escape
 from gen.theme import THEMES
 from gen.worddiff import diff_words
 
-WIDTH = 1040
+WIDTH = 780  # GitHub's profile README column; at or below it the image shows 1:1
 MID = WIDTH // 2
 FONT = 12
 CHAR_W = 7.23  # monospace advance at 12px; every code <text> is pinned to it with textLength
 ROW_H = 20
-GUTTER = 44  # line-number column
-SIGN_DX = 8  # "-"/"+" sign, from the end of the gutter
-TEXT_DX = 22  # line text, from the end of the gutter
+GUTTER = 36  # line-number column
+SIGN_DX = 6  # "-"/"+" sign, from the end of the gutter
+TEXT_DX = 18  # line text, from the end of the gutter
 WRAP = int((MID - GUTTER - TEXT_DX - 2) // CHAR_W)
 
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -60,8 +60,7 @@ def ui_text(x, y, s, fill, size=14, weight=None, em=0.55) -> str:
     ), length
 
 
-def wrap(s: str, width: int = WRAP) -> list[tuple[int, int]]:
-    """Split s into rows of at most `width` chars, breaking at spaces; returns (start, end) offsets."""
+def _greedy(s: str, width: int) -> list[tuple[int, int]]:
     rows, start = [], 0
     while len(s) - start > width:
         cut = s.rfind(" ", start, start + width + 1)
@@ -72,6 +71,29 @@ def wrap(s: str, width: int = WRAP) -> list[tuple[int, int]]:
             rows.append((start, cut))
             start = cut + 1
     rows.append((start, len(s)))
+    return rows
+
+
+def wrap(s: str, width: int = WRAP) -> list[tuple[int, int]]:
+    """Split s into rows of at most `width` chars, breaking at spaces; returns (start, end) offsets.
+
+    Rows are balanced: the narrowest width that still needs the same number of rows is used,
+    so a wrapped line never leaves a lone word on its last row.
+    """
+    rows = _greedy(s, width)
+    if len(rows) == 1:
+        return rows
+    if len(rows) == 2:
+        # Prefer breaking right after a comma, closest to the middle, when both halves fit.
+        cuts = [i for i in range(1, len(s)) if s[i] == " " and s[i - 1] == ","
+                and i <= width and len(s) - i - 1 <= width]
+        if cuts:
+            cut = min(cuts, key=lambda i: abs(i - len(s) / 2))
+            return [(0, cut), (cut + 1, len(s))]
+    for w in range(-(-len(s) // len(rows)), width + 1):
+        balanced = _greedy(s, w)
+        if len(balanced) == len(rows):
+            return balanced
     return rows
 
 
@@ -157,6 +179,7 @@ def render_pr_svg(pr: dict, theme: str) -> str:
     body.append(mono_text(GUTTER + 8, y + 14, f"@@ -1,{n} +1,{n} @@ {pr['hunk']}", t["muted"], cls="hunk"))
     y += ROW_H
 
+    rows_top = y
     for i, line in enumerate(lines, start=1):
         old_segs, new_segs = diff_words(line["old"], line["new"])
         rows = max(len(wrap(line["old"])), len(wrap(line["new"])))
@@ -166,6 +189,7 @@ def render_pr_svg(pr: dict, theme: str) -> str:
         body.append("</g>")
         y += rows * ROW_H
 
+    body.append(f'<line x1="{MID}" y1="{rows_top}" x2="{MID}" y2="{y}" stroke="{t["border"]}"/>')
     box_h = y - top
     height = y + 2
     clip = f'<clipPath id="box"><rect x="0.5" y="{top + 0.5}" width="{WIDTH - 1}" height="{box_h - 1}" rx="6"/></clipPath>'

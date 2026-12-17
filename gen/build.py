@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from gen.merge_svg import render_merge_svg
+from gen.merge_svg import render_merge_svgs
 from gen.pr_svg import render_pr_svg
 from gen.readme import render_readme
 
@@ -26,7 +26,9 @@ def build(content_path: Path, out_dir: Path) -> list[Path]:
     written = [_write(out_dir / "README.md", render_readme(content))]
     for theme in ("dark", "light"):
         written.append(_write(out_dir / "assets" / f"pr-{theme}.svg", render_pr_svg(content["pr"], theme)))
-        written.append(_write(out_dir / "assets" / f"merge-{theme}.svg", render_merge_svg(content["merge"], theme)))
+        left, right = render_merge_svgs(content["merge"], theme)
+        written.append(_write(out_dir / "assets" / f"merge-left-{theme}.svg", left))
+        written.append(_write(out_dir / "assets" / f"merge-right-{theme}.svg", right))
     return sorted(written, key=lambda p: p.name)
 
 

@@ -1,12 +1,20 @@
 """Compose README.md: PR image, the comment as real HTML (clickable links), the merge box, LinkedIn."""
 from html import escape
 
+from gen.merge_svg import SPLIT
+from gen.pr_svg import WIDTH
 
-def _picture(name: str, alt: str, width: int) -> str:
+
+def _picture(name: str, alt: str, width, sep: str = "\n") -> str:
+    """<picture> with the light SVG as the default and the dark one for dark-theme visitors.
+
+    sep="" keeps it on one line, so pictures placed next to each other leave no gap.
+    """
+    indent = "  " if sep else ""
     return (
-        "<picture>\n"
-        f'  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">\n'
-        f'  <img src="assets/{name}-light.svg" width="{width}" alt="{escape(alt, quote=True)}">\n'
+        f"<picture>{sep}"
+        f'{indent}<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">{sep}'
+        f'{indent}<img src="assets/{name}-light.svg" width="{width}" alt="{escape(alt, quote=True)}">{sep}'
         "</picture>"
     )
 
@@ -26,8 +34,9 @@ def _comment(comment: dict) -> str:
     author = escape(comment["author"])
     return (
         "<table>\n<tr>\n"
-        f'<td valign="top"><img src="{escape(comment["avatar"], quote=True)}" width="40" height="40" alt="{author}"></td>\n'
-        f"<td>\n<b>{author}</b> commented\n<ul>\n" + "\n".join(items) + "\n</ul>\n</td>\n"
+        f'<td valign="top"><a href="https://github.com/{author}"><img src="{escape(comment["avatar"], quote=True)}" '
+        f'width="40" height="40" alt="{author}"></a></td>\n'
+        f"<td>\n<b>{author}</b> commented <kbd>Author</kbd>\n<ul>\n" + "\n".join(items) + "\n</ul>\n</td>\n"
         "</tr>\n</table>"
     )
 
@@ -35,13 +44,20 @@ def _comment(comment: dict) -> str:
 def render_readme(content: dict) -> str:
     pr, merge = content["pr"], content["merge"]
     pr_alt = f"{pr['title']}: {pr['hunk']}. " + "; ".join(line["new"] for line in pr["lines"])
+    left_pct = f"{100 * SPLIT / WIDTH:.2f}%"
+    right_pct = f"{100 - 100 * SPLIT / WIDTH:.2f}%"
+    linkedin_line = merge["linkedin_before"] + merge["linkedin_text"] + merge["linkedin_after"]
+    # One line, no whitespace between the two links: the halves must touch.
+    merge_row = (
+        f'<a href="{escape(merge["mailto"], quote=True)}">'
+        + _picture("merge-left", f"{merge['button']}: email me", left_pct, sep="")
+        + f'</a><a href="{escape(merge["linkedin"], quote=True)}">'
+        + _picture("merge-right", linkedin_line, right_pct, sep="")
+        + "</a>"
+    )
     parts = [
-        _picture("pr", pr_alt, 1040),
+        _picture("pr", pr_alt, WIDTH),
         _comment(content["comment"]),
-        f'<a href="{escape(merge["mailto"], quote=True)}">\n'
-        + _picture("merge", f"{merge['button']}: email me", 1040)
-        + "\n</a>",
-        f"<p>{escape(merge['linkedin_before'])}{_a(merge['linkedin'], merge['linkedin_text'])}"
-        f"{escape(merge['linkedin_after'])}</p>",
+        f"<p>{merge_row}</p>",
     ]
     return "\n\n".join(parts) + "\n"

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="379" viewBox="0 0 1040 379" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="479" viewBox="0 0 780 479" role="img">
 <title>docs: about me: who am I</title>
-<rect x="0" y="0" width="1040" height="379" fill="#0d1117"/>
-<defs><clipPath id="box"><rect x="0.5" y="100.5" width="1039" height="276" rx="6"/></clipPath></defs>
+<rect x="0" y="0" width="780" height="479" fill="#0d1117"/>
+<defs><clipPath id="box"><rect x="0.5" y="100.5" width="779" height="376" rx="6"/></clipPath></defs>
 <text x="0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" fill="#e6edf3">docs: about me<tspan fill="#8b949e"> #1</tspan></text>
 <rect x="0" y="52" width="80" height="30" rx="15" fill="#238636"/>
 <path transform="translate(12 59)" fill="#ffffff" d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>
@@ -14,7 +14,7 @@
 <rect x="372.32" y="56" width="142.14" height="22" rx="6" fill="#121d2f"/>
 <text class="chip" x="378.32" y="71" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#4493f8" xml:space="preserve" textLength="130.14" lengthAdjust="spacingAndGlyphs">sztok7:both-halves</text>
 <g clip-path="url(#box)">
-<rect x="0" y="100" width="1040" height="36" fill="#161b22"/>
+<rect x="0" y="100" width="780" height="36" fill="#161b22"/>
 <text class="caret" x="12" y="123" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8b949e" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">▾</text>
 <text class="file" x="26.46" y="123" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="101.22" lengthAdjust="spacingAndGlyphs">about/filip.md</text>
 <text class="stat" x="134.91" y="123" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3fb950" xml:space="preserve" textLength="21.69" lengthAdjust="spacingAndGlyphs">+11</text>
@@ -24,172 +24,182 @@
 <rect x="212.75" y="114" width="8" height="8" rx="1" fill="#f85149"/>
 <rect x="222.75" y="114" width="8" height="8" rx="1" fill="#f85149"/>
 <rect x="232.75" y="114" width="8" height="8" rx="1" fill="#30363d"/>
-<line x1="0" y1="136" x2="1040" y2="136" stroke="#30363d"/>
-<rect x="0" y="137" width="1040" height="20" fill="#121d2f"/>
-<text class="hunk" x="52" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8b949e" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">@@ -1,11 +1,11 @@ who am I</text>
+<line x1="0" y1="136" x2="780" y2="136" stroke="#30363d"/>
+<rect x="0" y="137" width="780" height="20" fill="#121d2f"/>
+<text class="hunk" x="44" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8b949e" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">@@ -1,11 +1,11 @@ who am I</text>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="157" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="157" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">1</text>
-<text class="sign" x="52" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="167.22" y="158" width="14.46" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="180.75" lengthAdjust="spacingAndGlyphs">role: manager || engineer</text>
-<rect class="add-num" x="520" y="157" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="157" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">1</text>
-<text class="sign" x="572" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="687.22" y="158" width="14.46" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="180.75" lengthAdjust="spacingAndGlyphs">role: manager &amp;&amp; engineer</text>
-</g>
-<g class="row" rows="1">
-<rect class="del-num" x="0" y="177" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="177" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">2</text>
-<text class="sign" x="52" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="116.61" y="178" width="209.67" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="260.28" lengthAdjust="spacingAndGlyphs">stack: frontend or backend, pick one</text>
-<rect class="add-num" x="520" y="177" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="177" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">2</text>
-<text class="sign" x="572" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="636.61" y="178" width="267.51" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="318.12" lengthAdjust="spacingAndGlyphs">stack: whatever the client and the team need</text>
+<rect class="del-num" x="0" y="157" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="157" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="sign" x="42" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="155.22" y="158" width="14.46" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="180.75" lengthAdjust="spacingAndGlyphs">role: manager || engineer</text>
+<rect class="add-num" x="390" y="157" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="157" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="sign" x="432" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="545.22" y="158" width="14.46" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="180.75" lengthAdjust="spacingAndGlyphs">role: manager &amp;&amp; engineer</text>
 </g>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="197" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="197" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">3</text>
-<text class="sign" x="52" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="210.6" y="198" width="28.92" height="18" rx="2" fill="#6e2b2b"/>
-<rect x="275.67" y="198" width="122.91" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="332.58" lengthAdjust="spacingAndGlyphs">quality: negotiable when the deadline is close</text>
-<rect class="add-num" x="520" y="197" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="197" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">3</text>
-<text class="sign" x="572" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="651.07" y="198" width="21.69" height="18" rx="2" fill="#1d572d"/>
-<rect x="752.29" y="198" width="224.13" height="18" rx="2" fill="#1d572d"/>
-<rect x="1012.57" y="198" width="21.69" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="448.26" lengthAdjust="spacingAndGlyphs">quality: not negotiable, I&#x27;ll stay late before I lower the bar</text>
+<rect class="del-num" x="0" y="177" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="177" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="sign" x="42" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="104.61" y="178" width="209.67" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="260.28" lengthAdjust="spacingAndGlyphs">stack: frontend or backend, pick one</text>
+<rect class="add-num" x="390" y="177" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="177" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="sign" x="432" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="494.61" y="178" width="267.51" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="191" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="318.12" lengthAdjust="spacingAndGlyphs">stack: whatever the client and the team need</text>
+</g>
+<g class="row" rows="2">
+<rect class="del-num" x="0" y="197" width="36" height="40" fill="#4c2328"/>
+<rect class="del-line" x="36" y="197" width="354" height="40" fill="#25171c"/>
+<text class="num" x="20.77" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="sign" x="42" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="198.6" y="198" width="28.92" height="18" rx="2" fill="#6e2b2b"/>
+<rect x="263.67" y="198" width="122.91" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="332.58" lengthAdjust="spacingAndGlyphs">quality: negotiable when the deadline is close</text>
+<rect class="add-num" x="390" y="197" width="36" height="40" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="197" width="354" height="40" fill="#12261e"/>
+<text class="num" x="410.77" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="sign" x="432" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="509.07" y="198" width="21.69" height="18" rx="2" fill="#1d572d"/>
+<rect x="610.29" y="198" width="7.23" height="18" rx="2" fill="#1d572d"/>
+<rect x="444" y="218" width="209.67" height="18" rx="2" fill="#1d572d"/>
+<rect x="689.82" y="218" width="21.69" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="211" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="173.52" lengthAdjust="spacingAndGlyphs">quality: not negotiable,</text>
+<text class="code" x="444" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="267.51" lengthAdjust="spacingAndGlyphs">I&#x27;ll stay late before I lower the bar</text>
 </g>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="217" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="217" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">4</text>
-<text class="sign" x="52" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="167.22" y="218" width="65.07" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="166.29" lengthAdjust="spacingAndGlyphs">AI: cognitive surrender</text>
-<rect class="add-num" x="520" y="217" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="217" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">4</text>
-<text class="sign" x="572" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="687.22" y="218" width="57.84" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="231" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="159.06" lengthAdjust="spacingAndGlyphs">AI: cognitive leverage</text>
+<rect class="del-num" x="0" y="237" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="237" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="sign" x="42" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="155.22" y="238" width="65.07" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="166.29" lengthAdjust="spacingAndGlyphs">AI: cognitive surrender</text>
+<rect class="add-num" x="390" y="237" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="237" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="sign" x="432" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="545.22" y="238" width="57.84" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="159.06" lengthAdjust="spacingAndGlyphs">AI: cognitive leverage</text>
 </g>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="237" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="237" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">5</text>
-<text class="sign" x="52" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="116.61" y="238" width="122.91" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="173.52" lengthAdjust="spacingAndGlyphs">tests: when there&#x27;s time</text>
-<rect class="add-num" x="520" y="237" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="237" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">5</text>
-<text class="sign" x="572" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="636.61" y="238" width="195.21" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="245.82" lengthAdjust="spacingAndGlyphs">tests: failing first, then the fix</text>
+<rect class="del-num" x="0" y="257" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="257" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="sign" x="42" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="104.61" y="258" width="122.91" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="173.52" lengthAdjust="spacingAndGlyphs">tests: when there&#x27;s time</text>
+<rect class="add-num" x="390" y="257" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="257" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="sign" x="432" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="494.61" y="258" width="195.21" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="245.82" lengthAdjust="spacingAndGlyphs">tests: failing first, then the fix</text>
 </g>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="257" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="257" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">6</text>
-<text class="sign" x="52" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="116.61" y="258" width="79.53" height="18" rx="2" fill="#6e2b2b"/>
-<rect x="232.29" y="258" width="137.37" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="303.66" lengthAdjust="spacingAndGlyphs">specs: thrown over the wall to engineering</text>
-<rect class="add-num" x="520" y="257" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="257" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">6</text>
-<text class="sign" x="572" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="636.61" y="258" width="108.45" height="18" rx="2" fill="#1d572d"/>
-<rect x="781.21" y="258" width="130.14" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="271" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="325.35" lengthAdjust="spacingAndGlyphs">specs: worked out with the client, then built</text>
+<rect class="del-num" x="0" y="277" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="277" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="sign" x="42" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="104.61" y="278" width="79.53" height="18" rx="2" fill="#6e2b2b"/>
+<rect x="220.29" y="278" width="137.37" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="303.66" lengthAdjust="spacingAndGlyphs">specs: thrown over the wall to engineering</text>
+<rect class="add-num" x="390" y="277" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="277" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="sign" x="432" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="494.61" y="278" width="108.45" height="18" rx="2" fill="#1d572d"/>
+<rect x="639.21" y="278" width="130.14" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="325.35" lengthAdjust="spacingAndGlyphs">specs: worked out with the client, then built</text>
+</g>
+<g class="row" rows="2">
+<rect class="del-num" x="0" y="297" width="36" height="40" fill="#4c2328"/>
+<rect class="del-line" x="36" y="297" width="354" height="40" fill="#25171c"/>
+<text class="num" x="20.77" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">7</text>
+<text class="sign" x="42" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="111.84" y="298" width="130.14" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">UX: the designer&#x27;s problem</text>
+<rect class="add-num" x="390" y="297" width="36" height="40" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="297" width="354" height="40" fill="#12261e"/>
+<text class="num" x="410.77" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">7</text>
+<text class="sign" x="432" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="472.92" y="298" width="166.29" height="18" rx="2" fill="#1d572d"/>
+<rect x="444" y="318" width="72.3" height="18" rx="2" fill="#1d572d"/>
+<rect x="552.45" y="318" width="65.07" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="195.21" lengthAdjust="spacingAndGlyphs">UX: wallet flows people get</text>
+<text class="code" x="444" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="173.52" lengthAdjust="spacingAndGlyphs">through on the first try</text>
+</g>
+<g class="row" rows="2">
+<rect class="del-num" x="0" y="337" width="36" height="40" fill="#4c2328"/>
+<rect class="del-line" x="36" y="337" width="354" height="40" fill="#25171c"/>
+<text class="num" x="20.77" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">8</text>
+<text class="sign" x="42" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="111.84" y="338" width="28.92" height="18" rx="2" fill="#6e2b2b"/>
+<rect x="176.91" y="338" width="65.07" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">hiring: fill the seat fast</text>
+<rect class="add-num" x="390" y="337" width="36" height="40" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="337" width="354" height="40" fill="#12261e"/>
+<text class="num" x="410.77" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">8</text>
+<text class="sign" x="432" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="501.84" y="338" width="28.92" height="18" rx="2" fill="#1d572d"/>
+<rect x="566.91" y="338" width="36.15" height="18" rx="2" fill="#1d572d"/>
+<rect x="444" y="358" width="216.9" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="159.06" lengthAdjust="spacingAndGlyphs">hiring: take the time,</text>
+<text class="code" x="444" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="216.9" lengthAdjust="spacingAndGlyphs">the team lives with the choice</text>
 </g>
 <g class="row" rows="1">
-<rect class="del-num" x="0" y="277" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="277" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">7</text>
-<text class="sign" x="52" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="123.84" y="278" width="130.14" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">UX: the designer&#x27;s problem</text>
-<rect class="add-num" x="520" y="277" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="277" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">7</text>
-<text class="sign" x="572" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="614.92" y="278" width="245.82" height="18" rx="2" fill="#1d572d"/>
-<rect x="896.89" y="278" width="65.07" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="375.96" lengthAdjust="spacingAndGlyphs">UX: wallet flows people get through on the first try</text>
+<rect class="del-num" x="0" y="377" width="36" height="20" fill="#4c2328"/>
+<rect class="del-line" x="36" y="377" width="354" height="20" fill="#25171c"/>
+<text class="num" x="20.77" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">9</text>
+<text class="sign" x="42" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="126.3" y="378" width="231.36" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="303.66" lengthAdjust="spacingAndGlyphs">feedback: saved for the performance review</text>
+<rect class="add-num" x="390" y="377" width="36" height="20" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="377" width="354" height="20" fill="#12261e"/>
+<text class="num" x="410.77" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">9</text>
+<text class="sign" x="432" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="516.3" y="378" width="202.44" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="391" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="274.74" lengthAdjust="spacingAndGlyphs">feedback: early, often, and in private</text>
 </g>
-<g class="row" rows="1">
-<rect class="del-num" x="0" y="297" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="297" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">8</text>
-<text class="sign" x="52" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="123.84" y="298" width="28.92" height="18" rx="2" fill="#6e2b2b"/>
-<rect x="188.91" y="298" width="65.07" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="187.98" lengthAdjust="spacingAndGlyphs">hiring: fill the seat fast</text>
-<rect class="add-num" x="520" y="297" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="297" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">8</text>
-<text class="sign" x="572" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="643.84" y="298" width="28.92" height="18" rx="2" fill="#1d572d"/>
-<rect x="708.91" y="298" width="260.28" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="311" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="383.19" lengthAdjust="spacingAndGlyphs">hiring: take the time, the team lives with the choice</text>
+<g class="row" rows="2">
+<rect class="del-num" x="0" y="397" width="36" height="40" fill="#4c2328"/>
+<rect class="del-line" x="36" y="397" width="354" height="40" fill="#25171c"/>
+<text class="num" x="13.54" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="sign" x="42" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="205.83" y="398" width="93.99" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="245.82" lengthAdjust="spacingAndGlyphs">edge cases: rare, so they can wait</text>
+<rect class="add-num" x="390" y="397" width="36" height="40" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="397" width="354" height="40" fill="#12261e"/>
+<text class="num" x="403.54" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="sign" x="432" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="465.69" y="418" width="195.21" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="411" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="122.91" lengthAdjust="spacingAndGlyphs">edge cases: rare,</text>
+<text class="code" x="444" y="431" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="216.9" lengthAdjust="spacingAndGlyphs">so nobody else will catch them</text>
 </g>
-<g class="row" rows="1">
-<rect class="del-num" x="0" y="317" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="317" width="476" height="20" fill="#25171c"/>
-<text class="num" x="28.77" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">9</text>
-<text class="sign" x="52" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="138.3" y="318" width="231.36" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="303.66" lengthAdjust="spacingAndGlyphs">feedback: saved for the performance review</text>
-<rect class="add-num" x="520" y="317" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="317" width="476" height="20" fill="#12261e"/>
-<text class="num" x="548.77" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">9</text>
-<text class="sign" x="572" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="658.3" y="318" width="202.44" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="331" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="274.74" lengthAdjust="spacingAndGlyphs">feedback: early, often, and in private</text>
+<g class="row" rows="2">
+<rect class="del-num" x="0" y="437" width="36" height="40" fill="#4c2328"/>
+<rect class="del-line" x="36" y="437" width="354" height="40" fill="#25171c"/>
+<text class="num" x="13.54" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">11</text>
+<text class="sign" x="42" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="162.45" y="438" width="65.07" height="18" rx="2" fill="#6e2b2b"/>
+<rect x="54" y="458" width="57.84" height="18" rx="2" fill="#6e2b2b"/>
+<rect x="176.91" y="458" width="36.15" height="18" rx="2" fill="#6e2b2b"/>
+<text class="code" x="54" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="173.52" lengthAdjust="spacingAndGlyphs">side projects: graveyard</text>
+<text class="code" x="54" y="471" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="159.06" lengthAdjust="spacingAndGlyphs">of half-finished repos</text>
+<rect class="add-num" x="390" y="437" width="36" height="40" fill="#1a4a2b"/>
+<rect class="add-line" x="426" y="437" width="354" height="40" fill="#12261e"/>
+<text class="num" x="403.54" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">11</text>
+<text class="sign" x="432" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
+<rect x="610.29" y="438" width="144.6" height="18" rx="2" fill="#1d572d"/>
+<text class="code" x="444" y="451" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="310.89" lengthAdjust="spacingAndGlyphs">side projects: finished, and two won prizes</text>
 </g>
-<g class="row" rows="1">
-<rect class="del-num" x="0" y="337" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="337" width="476" height="20" fill="#25171c"/>
-<text class="num" x="21.54" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">10</text>
-<text class="sign" x="52" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="217.83" y="338" width="93.99" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="245.82" lengthAdjust="spacingAndGlyphs">edge cases: rare, so they can wait</text>
-<rect class="add-num" x="520" y="337" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="337" width="476" height="20" fill="#12261e"/>
-<text class="num" x="541.54" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">10</text>
-<text class="sign" x="572" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="737.83" y="338" width="195.21" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="351" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="347.04" lengthAdjust="spacingAndGlyphs">edge cases: rare, so nobody else will catch them</text>
+<line x1="390" y1="157" x2="390" y2="477" stroke="#30363d"/>
 </g>
-<g class="row" rows="1">
-<rect class="del-num" x="0" y="357" width="44" height="20" fill="#4c2328"/>
-<rect class="del-line" x="44" y="357" width="476" height="20" fill="#25171c"/>
-<text class="num" x="21.54" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">11</text>
-<text class="sign" x="52" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">-</text>
-<rect x="174.45" y="358" width="130.14" height="18" rx="2" fill="#6e2b2b"/>
-<rect x="369.66" y="358" width="36.15" height="18" rx="2" fill="#6e2b2b"/>
-<text class="code" x="66" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="339.81" lengthAdjust="spacingAndGlyphs">side projects: graveyard of half-finished repos</text>
-<rect class="add-num" x="520" y="357" width="44" height="20" fill="#1a4a2b"/>
-<rect class="add-line" x="564" y="357" width="476" height="20" fill="#12261e"/>
-<text class="num" x="541.54" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="14.46" lengthAdjust="spacingAndGlyphs">11</text>
-<text class="sign" x="572" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="7.23" lengthAdjust="spacingAndGlyphs">+</text>
-<rect x="752.29" y="358" width="144.6" height="18" rx="2" fill="#1d572d"/>
-<text class="code" x="586" y="371" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#e6edf3" xml:space="preserve" textLength="310.89" lengthAdjust="spacingAndGlyphs">side projects: finished, and two won prizes</text>
-</g>
-</g>
-<rect x="0.5" y="100.5" width="1039" height="276" rx="6" fill="none" stroke="#30363d"/>
+<rect x="0.5" y="100.5" width="779" height="376" rx="6" fill="none" stroke="#30363d"/>
 </svg>

@@ -1,7 +1,7 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from gen.pr_svg import CHAR_W, MID, ROW_H, WIDTH, render_pr_svg
+from gen.pr_svg import CHAR_W, FONT, MID, ROW_H, WIDTH, render_pr_svg, wrap
 from gen.theme import THEMES
 from tests.test_worddiff import SPEC_LINES
 
@@ -71,6 +71,36 @@ class PrSvgTest(unittest.TestCase):
         for theme in ("dark", "light"):
             first_rect = next(ET.fromstring(render_pr_svg(PR, theme)).iter(f"{SVG}rect"))
             self.assertEqual(first_rect.get("fill"), THEMES[theme]["bg"])
+
+    def test_canvas_fits_profile_column_at_real_size(self):
+        # GitHub's profile README column is ~780px; at or below it the image is shown 1:1,
+        # so the 12px diff text stays 12px like GitHub's own diff.
+        self.assertLessEqual(WIDTH, 780)
+        self.assertEqual(FONT, 12)
+
+    def test_wrap_is_balanced_no_orphans(self):
+        line = "quality: not negotiable, I'll stay late before I lower the bar"
+        rows = wrap(line)
+        self.assertEqual(len(rows), 2)
+        lengths = [b - a for a, b in rows]
+        self.assertGreaterEqual(min(lengths), 20, [line[a:b] for a, b in rows])
+
+    def test_wrap_hard_breaks_unbroken_word(self):
+        word = "x" * 120
+        rows = wrap(word, 50)
+        self.assertEqual("".join(word[a:b] for a, b in rows), word)
+        self.assertTrue(all(b - a <= 50 for a, b in rows))
+
+    def test_two_row_wrap_prefers_comma(self):
+        line = "hiring: take the time, the team lives with the choice"
+        rows = wrap(line, 45)
+        self.assertEqual([line[a:b] for a, b in rows], ["hiring: take the time,", "the team lives with the choice"])
+
+    def test_divider_between_halves(self):
+        root = ET.fromstring(render_pr_svg(PR, "dark"))
+        lines = [l for l in root.iter(f"{SVG}line") if l.get("x1") == l.get("x2") == str(MID)]
+        self.assertTrue(lines)
+        self.assertEqual(lines[0].get("stroke"), THEMES["dark"]["border"])
 
 
 if __name__ == "__main__":

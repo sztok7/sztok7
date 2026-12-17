@@ -23,7 +23,7 @@ class BuildTest(unittest.TestCase):
             pos = found + len(part)
 
     def test_picture_light_default(self):
-        for name in ("pr", "merge"):
+        for name in ("pr", "merge-left", "merge-right"):
             self.assert_in_order(
                 self.readme,
                 "<picture>",
@@ -31,14 +31,28 @@ class BuildTest(unittest.TestCase):
                 f'<img src="assets/{name}-light.svg"',
             )
 
-    def test_merge_links_to_mailto(self):
+    def test_merge_halves_link_to_email_and_linkedin_with_no_gap(self):
+        m = CONTENT["merge"]
+        line = next(l for l in self.readme.splitlines() if "merge-left" in l)
+        self.assert_in_order(
+            line,
+            f'<a href="{m["mailto"]}"><picture>',
+            'assets/merge-left-light.svg" width="66.67%"',
+            f"</picture></a><a href=\"{m['linkedin']}\"><picture>",
+            'assets/merge-right-light.svg" width="33.33%"',
+            "</picture></a>",
+        )
+        self.assertIn("merge-right", line)
+        self.assertNotIn("> <", line)
+
+    def test_linkedin_not_a_separate_line(self):
+        self.assertNotIn("<p>You can also", self.readme)
+
+    def test_comment_header_has_author_tag_and_profile_link(self):
         self.assert_in_order(
             self.readme,
-            '<a href="mailto:filip.stokovic@gmail.com?subject=Merging%20sztok7%3Aboth-halves">',
-            "<picture>",
-            "assets/merge-light.svg",
-            "</picture>",
-            "</a>",
+            '<a href="https://github.com/sztok7"><img src="' + CONTENT["comment"]["avatar"],
+            "<b>sztok7</b> commented <kbd>Author</kbd>",
         )
 
     def test_urls_verbatim(self):
@@ -75,7 +89,8 @@ class BuildTest(unittest.TestCase):
             out = Path(d)
             first = {p.name: p.read_bytes() for p in build(ROOT / "content.json", out)}
             second = {p.name: p.read_bytes() for p in build(ROOT / "content.json", out)}
-        self.assertEqual(sorted(first), ["README.md", "merge-dark.svg", "merge-light.svg", "pr-dark.svg", "pr-light.svg"])
+        self.assertEqual(sorted(first), ["README.md", "merge-left-dark.svg", "merge-left-light.svg",
+                                         "merge-right-dark.svg", "merge-right-light.svg", "pr-dark.svg", "pr-light.svg"])
         self.assertEqual(first, second)
 
 
