@@ -1,63 +1,53 @@
-"""Compose README.md: PR image, the comment as real HTML (clickable links), the merge box, LinkedIn."""
+"""README.md: the page as a grid of linked image tiles.
+
+Tiles sit inline with align="top" (vertical-align: top), rows are split by <br>, and nothing else
+is in the paragraph, so tiles touch with no gaps. Each row's widths add up to at most 100%.
+"""
+import math
 from html import escape
 
-from gen.merge_svg import SPLIT
-from gen.pr_svg import WIDTH
+from gen.page import WIDTH, render_page
 
 
-def _picture(name: str, alt: str, width, sep: str = "\n") -> str:
-    """<picture> with the light SVG as the default and the dark one for dark-theme visitors.
+# Below 1012px GitHub's README column is too narrow for tile rows to stay above the text line
+# height, so phones get the whole page as one image in the first tile and a blank everywhere else.
+PHONE = "max-width: 1011px"
+FULL = "assets/tiles/full"
+BLANK = "assets/tiles/blank.svg"
 
-    sep="" keeps it on one line, so pictures placed next to each other leave no gap.
+
+def tile_name(row: int, col: int) -> str:
+    return f"assets/tiles/r{row:02d}c{col}"
+
+
+def _pct(w: int) -> str:
+    """w as a % of WIDTH, rounded UP at 6 decimals.
+
+    Browsers floor % widths to sub-pixel units; rounding down would make the image 1/64px narrow,
+    get it resampled and show the seam. Rounding up lands exactly on w (a row overshoots by
+    microns, which the same flooring removes).
     """
-    indent = "  " if sep else ""
-    return (
-        f"<picture>{sep}"
-        f'{indent}<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">{sep}'
-        f'{indent}<img src="assets/{name}-light.svg" width="{width}" alt="{escape(alt, quote=True)}">{sep}'
-        "</picture>"
-    )
-
-
-def _a(url: str, text: str) -> str:
-    return f'<a href="{escape(url, quote=True)}">{escape(text)}</a>'
-
-
-def _comment(comment: dict) -> str:
-    items = []
-    for p in comment["projects"]:
-        links = " · ".join(_a(link["url"], link["label"]) for link in p["links"])
-        items.append(
-            f"<li><b>{_a(p['url'], p['name'])}</b>: {escape(p['blurb'])}<br>\n"
-            f"{p['medal']} {escape(p['placing'])} · {links}</li>"
-        )
-    author = escape(comment["author"])
-    return (
-        "<table>\n<tr>\n"
-        f'<td valign="top"><a href="https://github.com/{author}"><img src="{escape(comment["avatar"], quote=True)}" '
-        f'width="40" height="40" alt="{author}"></a></td>\n'
-        f"<td>\n<b>{author}</b> commented <kbd>Author</kbd>\n<ul>\n" + "\n".join(items) + "\n</ul>\n</td>\n"
-        "</tr>\n</table>"
-    )
+    if w == WIDTH:
+        return "100"
+    return f"{math.ceil(w / WIDTH * 100 * 1_000_000) / 1_000_000:.6f}".rstrip("0").rstrip(".")
 
 
 def render_readme(content: dict) -> str:
-    pr, merge = content["pr"], content["merge"]
-    pr_alt = f"{pr['title']}: {pr['hunk']}. " + "; ".join(line["new"] for line in pr["lines"])
-    left_pct = f"{100 * SPLIT / WIDTH:.2f}%"
-    right_pct = f"{100 - 100 * SPLIT / WIDTH:.2f}%"
-    linkedin_line = merge["linkedin_before"] + merge["linkedin_text"] + merge["linkedin_after"]
-    # One line, no whitespace between the two links: the halves must touch.
-    merge_row = (
-        f'<a href="{escape(merge["mailto"], quote=True)}">'
-        + _picture("merge-left", f"{merge['button']}: email me", left_pct, sep="")
-        + f'</a><a href="{escape(merge["linkedin"], quote=True)}">'
-        + _picture("merge-right", linkedin_line, right_pct, sep="")
-        + "</a>"
-    )
-    parts = [
-        _picture("pr", pr_alt, WIDTH),
-        _comment(content["comment"]),
-        f"<p>{merge_row}</p>",
-    ]
-    return "\n\n".join(parts) + "\n"
+    _, _, rows = render_page(content, "light")
+    out = []
+    for r, row in enumerate(rows):
+        cells = []
+        for c, tile in enumerate(row):
+            name = tile_name(r, c)
+            phone_dark, phone_light = (
+                (f"{FULL}-dark.svg", f"{FULL}-light.svg") if (r, c) == (0, 0) else (BLANK, BLANK))
+            cells.append(
+                f'<a href="{escape(tile.href, quote=True)}"><picture>'
+                f'<source media="({PHONE}) and (prefers-color-scheme: dark)" srcset="{phone_dark}">'
+                f'<source media="({PHONE})" srcset="{phone_light}">'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{name}-dark.svg">'
+                f'<img src="{name}-light.svg" align="top" width="{_pct(tile.w)}%" alt="{escape(tile.alt, quote=True)}">'
+                "</picture></a>"
+            )
+        out.append("".join(cells))
+    return "<p>" + "<br>".join(out) + "</p>\n"

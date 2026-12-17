@@ -1,14 +1,15 @@
-"""Build README.md and assets/*.svg from content.json.
+"""Build README.md and assets/tiles/*.svg from content.json.
 
 Usage (from the repo root): python3 -m gen.build
 """
 import json
+import shutil
 import sys
 from pathlib import Path
 
-from gen.merge_svg import render_merge_svgs
-from gen.pr_svg import render_pr_svg
-from gen.readme import render_readme
+from gen.page import WIDTH, Tile, render_page
+from gen.readme import BLANK, FULL, render_readme, tile_name
+from gen.tiles import tile_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -23,13 +24,20 @@ def _write(path: Path, text: str) -> Path:
 def build(content_path: Path, out_dir: Path) -> list[Path]:
     content = json.loads(Path(content_path).read_text(encoding="utf-8"))
     out_dir = Path(out_dir)
+    tiles_dir = out_dir / "assets" / "tiles"
+    if tiles_dir.exists():
+        shutil.rmtree(tiles_dir)  # tile count can change with the content
     written = [_write(out_dir / "README.md", render_readme(content))]
+    written.append(_write(out_dir / BLANK, f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="1" '
+                                           f'viewBox="0 0 {WIDTH} 1"></svg>\n'))
     for theme in ("dark", "light"):
-        written.append(_write(out_dir / "assets" / f"pr-{theme}.svg", render_pr_svg(content["pr"], theme)))
-        left, right = render_merge_svgs(content["merge"], theme)
-        written.append(_write(out_dir / "assets" / f"merge-left-{theme}.svg", left))
-        written.append(_write(out_dir / "assets" / f"merge-right-{theme}.svg", right))
-    return sorted(written, key=lambda p: p.name)
+        html, height, rows = render_page(content, theme)
+        full = Tile(0, 0, WIDTH, height, "", "docs: about me")
+        written.append(_write(out_dir / f"{FULL}-{theme}.svg", tile_svg(html, WIDTH, height, full)))
+        for r, row in enumerate(rows):
+            for c, tile in enumerate(row):
+                written.append(_write(out_dir / f"{tile_name(r, c)}-{theme}.svg", tile_svg(html, WIDTH, height, tile)))
+    return sorted(written)
 
 
 if __name__ == "__main__":

@@ -5,93 +5,87 @@ import unittest
 from pathlib import Path
 
 from gen.build import build
+from gen.page import render_page
 from gen.readme import render_readme
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 
 
-class BuildTest(unittest.TestCase):
+class ReadmeTest(unittest.TestCase):
     def setUp(self):
         self.readme = render_readme(CONTENT)
+        _, _, self.rows = render_page(CONTENT, "light")
 
-    def assert_in_order(self, text, *parts):
-        pos = 0
-        for part in parts:
-            found = text.find(part, pos)
-            self.assertNotEqual(found, -1, f"{part!r} missing or out of order")
-            pos = found + len(part)
+    def test_grid_is_one_paragraph_on_one_line(self):
+        body = self.readme.strip()
+        self.assertTrue(body.startswith("<p>") and body.endswith("</p>"))
+        self.assertNotIn("\n", body)
+        self.assertNotIn("> <", body)
+        self.assertEqual(body.count("<br>"), len(self.rows) - 1)
 
-    def test_picture_light_default(self):
-        for name in ("pr", "merge-left", "merge-right"):
-            self.assert_in_order(
-                self.readme,
-                "<picture>",
-                f'<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">',
-                f'<img src="assets/{name}-light.svg"',
-            )
+    def test_every_tile_is_a_linked_themed_picture_with_a_phone_fallback(self):
+        tiles = re.findall(
+            r'<a href="([^"]+)"><picture>'
+            r'<source media="\(max-width: 1011px\) and \(prefers-color-scheme: dark\)" srcset="([^"]+)">'
+            r'<source media="\(max-width: 1011px\)" srcset="([^"]+)">'
+            r'<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)">'
+            r'<img src="([^"]+)" align="top" width="([^"]+)%" alt="([^"]+)"></picture></a>',
+            self.readme)
+        flat = [t for row in self.rows for t in row]
+        self.assertEqual(len(tiles), len(flat))
+        for i, ((href, phone_dark, phone_light, dark, light, _, _), tile) in enumerate(zip(tiles, flat)):
+            self.assertEqual(href.replace("&amp;", "&"), tile.href)
+            self.assertTrue(dark.endswith("-dark.svg") and light.endswith("-light.svg"))
+            self.assertEqual(dark.replace("-dark.svg", ""), light.replace("-light.svg", ""))
+            if i == 0:  # phones: the first tile shows the whole page
+                self.assertEqual((phone_dark, phone_light), ("assets/tiles/full-dark.svg", "assets/tiles/full-light.svg"))
+            else:  # ...and every other tile collapses to a 1px-high blank
+                self.assertEqual((phone_dark, phone_light), ("assets/tiles/blank.svg", "assets/tiles/blank.svg"))
 
-    def test_merge_halves_link_to_email_and_linkedin_with_no_gap(self):
-        m = CONTENT["merge"]
-        line = next(l for l in self.readme.splitlines() if "merge-left" in l)
-        self.assert_in_order(
-            line,
-            f'<a href="{m["mailto"]}"><picture>',
-            'assets/merge-left-light.svg" width="66.67%"',
-            f"</picture></a><a href=\"{m['linkedin']}\"><picture>",
-            'assets/merge-right-light.svg" width="33.33%"',
-            "</picture></a>",
-        )
-        self.assertIn("merge-right", line)
-        self.assertNotIn("> <", line)
-
-    def test_linkedin_not_a_separate_line(self):
-        self.assertNotIn("<p>You can also", self.readme)
-
-    def test_comment_header_has_author_tag_and_profile_link(self):
-        self.assert_in_order(
-            self.readme,
-            '<a href="https://github.com/sztok7"><img src="' + CONTENT["comment"]["avatar"],
-            "<b>sztok7</b> commented <kbd>Author</kbd>",
-        )
+    def test_tile_percentages_resolve_to_whole_pixels(self):
+        # Browsers resolve % widths by flooring to sub-pixel units; a width even 1/64px short
+        # gets the image resampled and the seam shows. Each % must land on, or just over, w.
+        rows = self.readme.strip()[3:-4].split("<br>")
+        self.assertEqual(len(rows), len(self.rows))
+        for row_html, row in zip(rows, self.rows):
+            pcts = [float(w) for w in re.findall(r'width="([0-9.]+)%"', row_html)]
+            for pct, tile in zip(pcts, row):
+                px = pct * 846 / 100
+                self.assertGreaterEqual(px, tile.w)
+                self.assertLess(px - tile.w, 0.001)
+            self.assertLess(sum(pcts) * 846 / 100 - 846, 0.005)
 
     def test_urls_verbatim(self):
-        urls = [CONTENT["merge"]["linkedin"]]
+        urls = [CONTENT["merge"]["linkedin"], CONTENT["merge"]["mailto"]]
         for project in CONTENT["comment"]["projects"]:
             urls.append(project["url"])
             urls += [link["url"] for link in project["links"]]
-        self.assertEqual(len(urls), 6)
         for url in urls:
-            self.assertIn(url, self.readme)
+            self.assertIn(f'href="{url}"', self.readme)
 
     def test_no_stripped_markup(self):
         for bad in ("style=", "<style", "<script"):
             self.assertNotIn(bad, self.readme)
 
-    def test_comment_copy(self):
-        for value in ("1st place, Social Technologies track, ETHBerlin04",
-                      "2nd place, Walletless Onboarding track, Flow Hackathon",
-                      "winner announcement", "submission with placing", CONTENT["comment"]["avatar"]):
-            self.assertIn(value, self.readme)
-        self.assertNotIn("For the side projects", self.readme)
-
-    def test_alt_text(self):
-        imgs = re.findall(r"<img [^>]*>", self.readme)
-        self.assertTrue(imgs)
-        for img in imgs:
-            self.assertRegex(img, r'alt="[^"]+"')
-        pr_img = next(i for i in imgs if "assets/pr-light.svg" in i)
+    def test_alt_text_carries_the_content(self):
+        alts = " ".join(re.findall(r'alt="([^"]+)"', self.readme))
         for line in CONTENT["pr"]["lines"]:
-            self.assertIn(line["new"].replace("&", "&amp;").replace("'", "&#x27;"), pr_img)
+            self.assertIn(line["new"].replace("&", "&amp;").replace("'", "&#x27;"), alts)
+        self.assertIn("1st place, Social Technologies track, ETHBerlin04", alts)
 
-    def test_build_idempotent(self):
+
+class BuildTest(unittest.TestCase):
+    def test_build_idempotent_and_complete(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
-            first = {p.name: p.read_bytes() for p in build(ROOT / "content.json", out)}
-            second = {p.name: p.read_bytes() for p in build(ROOT / "content.json", out)}
-        self.assertEqual(sorted(first), ["README.md", "merge-left-dark.svg", "merge-left-light.svg",
-                                         "merge-right-dark.svg", "merge-right-light.svg", "pr-dark.svg", "pr-light.svg"])
+            first = {p.relative_to(out).as_posix(): p.read_bytes() for p in build(ROOT / "content.json", out)}
+            second = {p.relative_to(out).as_posix(): p.read_bytes() for p in build(ROOT / "content.json", out)}
+            readme = (out / "README.md").read_text(encoding="utf-8")
+            for src in re.findall(r'(?:srcset|src)="(assets/[^"]+)"', readme):
+                self.assertTrue((out / src).is_file(), src)
         self.assertEqual(first, second)
+        self.assertIn("README.md", first)
 
 
 if __name__ == "__main__":

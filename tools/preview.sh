@@ -17,7 +17,7 @@ page() { # $1 = light|dark, $2 = page background
 <html><head><meta charset="utf-8">
 <base href="file://$ROOT/">
 <link rel="stylesheet" href="$CSS-$1.css">
-<style>body{background:$2;margin:0}.markdown-body{box-sizing:border-box;max-width:830px;margin:0 auto;padding:24px}</style>
+<style>body{background:$2;margin:0}.markdown-body{box-sizing:border-box;max-width:894px;margin:0 auto;padding:24px}</style>
 </head><body><article class="markdown-body">
 $body
 </article></body></html>
@@ -27,10 +27,10 @@ EOF
 page light "#ffffff"
 page dark "#0d1117"
 
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1100,1300 \
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1100,1100 \
   --blink-settings=preferredColorScheme=1 \
   --screenshot="$OUT/light.png" "file://$OUT/light.html" 2>/dev/null
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1100,1300 \
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1100,1100 \
   --force-dark-mode --blink-settings=preferredColorScheme=0 \
   --screenshot="$OUT/dark.png" "file://$OUT/dark.html" 2>/dev/null
 
